@@ -74,5 +74,5 @@ Future Improvements
 
 Author
 
-Electronics and Computer Science Student
+Electrical and Computer Science Student
 VIT Chennai
