@@ -72,12 +72,15 @@ Future Improvements
 * Further optimization of FreeRTOS task scheduling.
 * Data logging and remote monitoring.
 
- Project Gallery
-* pcb-layout.png
-* pcb_3d.png
-* schamtic.png.png
-* wokwi_simulation.png
+Project Gallery
 
+PCB Layout
+
+3D PCB View
+
+Circuit Schematic
+
+Wokwi Simulation
 Author
 
 Electrical and Computer Science Student
