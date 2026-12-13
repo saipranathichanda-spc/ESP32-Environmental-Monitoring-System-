@@ -25,6 +25,15 @@ MQ-135	Air quality sensing
 OLED Display	Displaying sensor readings
 LEDs	Visual alerts
 Buzzer	Audible alerts
+Component     ESP32GPIO
+DHT22 data    GPIO 4
+MQ-135 analog GPIO 34
+OLED SDA      GPIO 21
+OLED SCL      GPIO 22
+Green LED     GPIO 18
+Red LED       GPIO 19
+Buzzer        GPIO 23
+
 
 Software and Tools
 
@@ -40,6 +49,32 @@ System Architecture
 3. FreeRTOS manages independent monitoring and alert tasks.
 4. Sensor readings are displayed on the OLED.
 5. Alerts are generated when predefined thresholds are exceeded.
+
+FreeRTOS Task Architecture
+
+The ESP32 uses FreeRTOS multitasking to handle different operations independently.
+
+Tasks
+
+1. DHT22 Task
+    * Reads temperature and humidity.
+    * Sends sensor readings to the DHT data queue.
+2. Air Quality Task
+    * Reads analog values from the MQ-135 sensor.
+    * Sends readings to the air quality queue.
+3. Alert Task
+    * Processes sensor readings.
+    * Checks values against predefined thresholds.
+    * Controls the LEDs and buzzer when alert conditions are detected.
+
+Inter-Task Communication
+
+FreeRTOS queues are used to transfer sensor readings between tasks.
+
+* dhtQueue
+* airQueue
+
+This approach separates sensor acquisition from alert processing and helps organize the firmware into independent tasks.
 
 PCB Design
 
