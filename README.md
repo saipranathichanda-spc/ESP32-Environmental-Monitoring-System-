@@ -25,14 +25,17 @@ MQ-135	Air quality sensing
 OLED Display	Displaying sensor readings
 LEDs	Visual alerts
 Buzzer	Audible alerts
-Component     ESP32GPIO
-DHT22 data    GPIO 4
-MQ-135 analog GPIO 34
-OLED SDA      GPIO 21
-OLED SCL      GPIO 22
-Green LED     GPIO 18
-Red LED       GPIO 19
-Buzzer        GPIO 23
+
+
+Component        ESP32 GPIO
+
+DHT22 data     GPIO 4
+MQ-135 analog  GPIO 34
+OLED SDA       GPIO 21
+OLED SCL       GPIO 22
+Green LED      GPIO 18
+Red LED        GPIO 19
+Buzzer         GPIO 23
 
 
 Software and Tools
@@ -44,6 +47,24 @@ Software and Tools
 
 System Architecture
 
+
+```mermaid
+flowchart TD
+    A[DHT22 Sensor] --> B[DHT22 Task]
+    C[MQ-135 Sensor] --> D[Air Quality Task]
+
+    B --> E[dhtQueue]
+    D --> F[airQueue]
+
+    E --> G[Alert Task]
+    F --> G
+
+    G --> H[LED Indicators]
+    G --> I[Buzzer]
+
+    B --> J[OLED Display]
+    D --> J
+```
 1. Sensors collect environmental data.
 2. ESP32 reads and processes sensor values.
 3. FreeRTOS manages independent monitoring and alert tasks.
