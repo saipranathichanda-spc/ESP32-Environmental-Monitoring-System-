@@ -71,7 +71,8 @@ Future Improvements
 * Sensor calibration and accuracy validation.
 * Further optimization of FreeRTOS task scheduling.
 * Data logging and remote monitoring.
-* Project Gallery
+
+ Project Gallery
 * pcb-layout.png
 * pcb_3d.png
 * schamtic.png.png
